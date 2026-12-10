@@ -1,5 +1,6 @@
 nav {
   box-shadow: 0 0 10px rgba(108, 117, 125, 0.5);
+  border-bottom: 2px solid #e36414;
   z-index: 2;
   position: relative;
 }
@@ -8,7 +9,12 @@ nav .container-fluid {
   padding: 0;
 }
 
-nav a.nav-link.active {
+nav .container-fluid > a {
+  color: #e36414 !important;
+}
+
+nav a.nav-link.active,
+nav a.nav-link:hover {
   color: #e36414 !important;
 }
 
