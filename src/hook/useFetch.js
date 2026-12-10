@@ -4,11 +4,17 @@ import axios from "axios";
 import { useState } from "react";
 import { useEffect } from "react";
 
+const tmdbAccessToken = import.meta.env.VITE_TMDB_ACCESS_TOKEN?.trim();
+const tmdbApiKey = import.meta.env.VITE_TMDB_API_KEY?.trim();
+
 const authentication = {
   headers: {
     accept: "application/json",
-    Authorization: `Bearer eyJhbGciOiJIUzI1NiJ9.eyJhdWQiOiIzOTgzZDE0ZGY0MTZhNjg2ODc5YmY5NmRlNTVkOTM0MCIsInN1YiI6IjY0ZjU5N2Q4NWYyYjhkMDExYjRlZWZlOSIsInNjb3BlcyI6WyJhcGlfcmVhZCJdLCJ2ZXJzaW9uIjoxfQ.df5fG-uEZkEcHhxYf7ImyjnQr3cNnK_SzoDA0XM3nfM`,
+    ...(tmdbAccessToken ? { Authorization: `Bearer ${tmdbAccessToken}` } : {}),
   },
+  ...(!tmdbAccessToken && tmdbApiKey
+    ? { params: { api_key: tmdbApiKey } }
+    : {}),
 };
 
 const useFetch = (url) => {

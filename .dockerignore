@@ -1,0 +1,45 @@
+# Dependencies & build artifacts (dist diperlukan oleh COPY dist di Dockerfile)
+node_modules
+dist-ssr
+
+# Git & version control
+.git
+.github
+.gitignore
+.gitattributes
+
+# Environment files
+.env
+.env.*
+!.env.example
+
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# Editor & OS files
+.vscode
+.idea
+.DS_Store
+Thumbs.db
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Vite temporary files
+vite.config.js.timestamp-*.mjs
+
+# Docker & deployment metadata
+Dockerfile*
+.dockerignore
+docker-compose*
+compose*
+README.md
+versel.json

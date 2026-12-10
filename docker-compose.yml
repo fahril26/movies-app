@@ -1,0 +1,16 @@
+services:
+  popoflix:
+    image: ${APP_IMAGE:-ghcr.io/fahril26/movies-app:latest}
+    restart: unless-stopped
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.movies-app.rule=Host(`${APP_DOMAIN:-popoflix.10.106.50.45.sslip.io}`)"
+      - "traefik.http.routers.movies-app.entrypoints=web"
+      - "traefik.http.services.movies-app.loadbalancer.server.port=4001"
+    networks:
+      - proxy
+
+networks:
+  proxy:
+    external: true
