@@ -1,11 +1,14 @@
 services:
   popoflix:
-    image: ${APP_IMAGE:-ghcr.io/fahril26/movies-app:latest}
+    image: ghcr.io/fahril26/movies-app:latest
+    pull_policy: always
     restart: unless-stopped
+    ports:
+      - "4002:4001"
     labels:
       - "traefik.enable=true"
       - "traefik.docker.network=proxy"
-      - "traefik.http.routers.movies-app.rule=Host(`${APP_DOMAIN:-popoflix.10.106.50.45.sslip.io}`)"
+      - "traefik.http.routers.movies-app.rule=Host(`popoflix.localhost`) || Host(`popoflix.10.106.50.45.sslip.io`)"
       - "traefik.http.routers.movies-app.entrypoints=web"
       - "traefik.http.services.movies-app.loadbalancer.server.port=4001"
     networks:
