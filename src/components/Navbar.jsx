@@ -78,7 +78,7 @@ function MyNavbar({ fixed, style, setPageNumbers }) {
 
     if (setPageNumbers) {
       const paginationNumbers = JSON.parse(
-        localStorage.getItem("paginationNumbers")
+        localStorage.getItem("paginationNumbers"),
       );
 
       setPageNumbers(paginationNumbers);
@@ -185,7 +185,11 @@ function MyNavbar({ fixed, style, setPageNumbers }) {
                 aria-controls={`offcanvasNavbar-expand-lg`}
                 onClick={() => setShowOffcanvas(true)}
               />
-              <Link to={"/"} className="fw-semibold fs-2 text-light">
+              <Link
+                to={"/"}
+                className="fw-semibold fs-2 text-light"
+                style={{ color: "#e36414" }}
+              >
                 Popoflix
               </Link>
               {windowWidth < 992 && (
@@ -214,7 +218,7 @@ function MyNavbar({ fixed, style, setPageNumbers }) {
                   } bg-dark`}
                 >
                   <Nav
-                    className="justify-content-center align-items-start  flex-grow-1   gap-4 "
+                    className="justify-content-center align-items-start  flex-grow-1 gap-4 "
                     as={"ul"}
                   >
                     <li style={{ width: windowWidth < 992 ? "100%" : null }}>
